@@ -51,6 +51,16 @@ icewm --restart
 ```
 
 
+## other apps disrespecting all of above (Chrome, Electron-based ones)
+
+Add settings to `~/.config/xsettingsd/xsettingsd.conf`:
+
+- `Gtk/CursorThemeSize 64`
+- `Gtk/CursorThemeName "xcore-large"`
+
+And run `xsettingsd` daemon on your DISPLAY.
+
+
 # Notes
 
 Every cursor is scaled by size/16, so left_ptr at size 64 is four times
