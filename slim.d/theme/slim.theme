@@ -58,7 +58,7 @@ passwd_feedback_capslock Access Denied. CapsLock is ON.
 session_prev_msg	Session.
 session_msg			Session:
 session_next_msg	Session.
-session_font	Verdana:size=14:bold:dpi=75
+session_font	DejaVuSans:size=14:bold:dpi=75
 session_prev_color	darkgrey
 session_color	white
 session_next_color	darkgrey
