@@ -151,3 +151,8 @@ first_search_domain: /etc/resolv.conf
 /etc/hosts: hosts first_search_domain
 	cat $< | sd --fixed-strings '$${HOSTNAME}' '$(shell hostname)' | sd --fixed-strings '$${DOMAINNAME}' "$$(cat first_search_domain)" | $(INSTALL_WRAPPER) CONFPATCH_FORMAT="simple-space" confpatch $@
 
+
+per-user-mc-bashrc: $(HOME)/.local/share/mc/bashrc
+$(HOME)/.local/share/mc/bashrc: mc-bashrc
+	mkdir -p $(dir $@)
+	cp $< $@
