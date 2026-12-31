@@ -12,10 +12,14 @@ XSESSION_SCRIPTS_PREFIX = /etc/X11/
 TARGET_XSESSION_SCRIPTS = $(addprefix $(XSESSION_SCRIPTS_PREFIX),$(SOURCE_XSESSION_SCRIPTS))
 
 .PHONY: install-all
-install-all: setup-software-repos /etc/default/grub $(TARGET_XSESSION_SCRIPTS) \
+install-all: \
+  setup-software-repos \
+  /etc/default/grub \
+  $(TARGET_XSESSION_SCRIPTS) \
   env-supplements \
   shell-supplements \
   /etc/sysctl.d/6b2dc8bb-5598-45e7-a163-075526dbe81b.conf \
+  install-incrontabs
   
 
 .PHONY: uninstall
@@ -156,3 +160,13 @@ per-user-mc-bashrc: $(HOME)/.local/share/mc/bashrc
 $(HOME)/.local/share/mc/bashrc: mc-bashrc
 	mkdir -p $(dir $@)
 	cp $< $@
+
+
+INCRONTAB_SOURCE_PREFIX = incron.d
+INCRONTAB_SOURCES = $(shell git ls-files $(INCRONTAB_SOURCE_PREFIX))
+INCRONTAB_TARGET_PREFIX = /etc/incron.d
+INCRONTAB_TARGETS = $(addprefix $(INCRONTAB_TARGET_PREFIX)/,$(INCRONTAB_SOURCES:$(INCRONTAB_SOURCE_PREFIX)/%=%))
+.PHONY: install-incrontabs
+install-incrontabs: $(INCRONTAB_TARGETS)
+$(INCRONTAB_TARGETS): $(INCRONTAB_TARGET_PREFIX)/%: $(INCRONTAB_SOURCE_PREFIX)/%
+	$(INSTALL_WRAPPER) install -m 0644 $< $@

@@ -1,0 +1,1 @@
+/var/spool/cups IN_CREATE,IN_MOVED_TO,recursive=false multicmd setfacl -m group:lp:r-x --mask $@ ; setfacl -m group:lp:r-- $@/$#
